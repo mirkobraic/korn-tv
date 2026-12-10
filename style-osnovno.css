@@ -1,0 +1,975 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0a0000;
+  color: #c9a29d;
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+::selection {
+  background: #ff3b30;
+  color: #ffffff;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+p, h1, h2, h3, figure, blockquote {
+  margin: 0 0 24px;
+}
+
+
+header, main, footer {
+  width: 960px;
+  margin: 0 calc((100% - 960px) / 2);
+}
+
+header, nav, section, footer, ul, ol {
+  display: flow-root;
+}
+
+header > *, section > *, footer > * {
+  float: left;
+  width: 940px;
+  margin: 0 10px 24px;
+}
+
+.st-3 { width: 220px; }
+.st-4 { width: 300px; }
+.st-5 { width: 380px; }
+.st-6 { width: 460px; }
+.st-8 { width: 620px; }
+
+.pomak-2  { margin-left: 170px; }   /* 2 × 80 + 10 */
+.pomak-4  { margin-left: 330px; }   /* 4 × 80 + 10 */
+.novi-red { clear: both; }
+
+nav, .kartice, .ljestvice{
+  width : 960px;
+  margin : 0 0 24px;
+}
+
+/* tipo*/
+
+h1, h2, h3, summary {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+
+h1 {
+  font-size: 128px;
+  line-height: 112px;
+  font-weight: 900;
+  color: #eb1e14;
+  text-shadow: 0 0 24px rgba(255, 59, 48, 0.35);
+}
+
+h2 {
+  font-size: 64px;
+  line-height: 64px;
+  margin-bottom: 40px;
+}
+
+h3 {
+  font-size: 28px;
+  line-height: 32px;
+}
+
+nav a, .oznaka, .osd, figcaption, h1 span, .trajanje, .ljestvice li {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.uvod, .cilj {
+  font-size: 20px;
+  line-height: 32px;
+  color: #ffffff;
+}
+.uvod {
+  margin-bottom: 40px;
+}
+
+blockquote {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  line-height: 56px;
+  color: #ff3b30;
+  text-align: center;
+  padding: 48px 80px 72px;
+}
+
+.album, .istaknuto, .ime, .pojam {
+  color: #ffffff;
+}
+
+.djelo, .opis-pjesme {
+  font-style: italic;
+}
+
+figcaption {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #8a6f6b;
+}
+
+.obrnuto {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.korn {
+  white-space: nowrap;
+}
+
+
+/* izbornk*/
+
+nav {
+  padding: 16px 0;
+  border-bottom: 1px solid #2a1414;
+}
+
+nav a {
+  float: left;
+  width: calc((780px - 48px) / 7);
+  margin-left: 8px;
+  font-size: 15px;
+  line-height: 32px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #ff3b30;
+}
+
+nav a:first-child {
+  width: 140px;
+  margin: 0 12px 0 10px;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  text-align: left;
+  color: #ffffff;
+}
+
+
+/* tvvvv*/
+
+.ekran {
+  position: relative;
+  margin-top: 48px;
+  border: 2px solid #3a1d1a;
+  border-radius: 32px;
+  padding: 96px 0 56px;
+  text-align: center;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.04) 3px,
+    rgba(255, 255, 255, 0.04) 4px
+  );
+  box-shadow: inset 0 0 80px rgba(255, 59, 48, 0.12);
+}
+
+.ekran h1 {
+  width: 620px;
+  margin: 0 auto 32px;
+}
+
+.osd {
+  position: absolute;
+  top: 24px;
+  font-size: 17px;
+}
+
+.osd-desno {
+  right: 32px;
+}
+
+h1 span {
+  display: block;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: 0.5em;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.cilj {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.spotify {
+  padding: 10px 0;
+  border: 1px solid #ff3b30;
+  color: #ff3b30;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.spotify:hover {
+  background: #ff3b30;
+  color: #ffffff;
+}
+
+
+section {
+  padding: 64px 0 0;   /* manji razmak između sekcija (prije 120px 0 24px) */
+}
+
+.oznaka {
+  width: 300px;
+  margin-bottom: 8px;
+  color: #ff3b30;
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+
+.oznaka::before {
+  content: "● ";
+}
+
+section:target h2 {
+  color: #ff3b30;
+}
+
+
+figure img {
+  filter: grayscale(1) contrast(1.1);
+  transition: filter 0.4s;
+}
+
+figure img:hover {
+  filter: none;
+}
+
+.siroka img {
+  height: 480px;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.visoka img {
+  height: 460px;
+  object-fit: cover;
+}
+
+
+/* plakat sa spotom */
+.prijelaz {
+  position: relative;
+  height: 460px;
+  background: #000000;
+}
+
+.prijelaz video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prijelaz img {
+  position: relative;
+  transition: opacity 0.6s;
+}
+
+.prijelaz:hover img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.clanovi, .podaci ul {
+  border-top: 1px solid rgba(201, 162, 157, 0.35);
+}
+
+.clanovi {
+  margin-bottom: 40px;
+}
+
+.clanovi li, .podaci li {
+  display: flow-root;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(201, 162, 157, 0.35);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+
+.ime, .pojam {
+  float: left;
+  width: 220px;
+}
+
+
+.uloga, .podatak {
+  float: left;
+  width: 400px;
+}
+
+
+.slika-bend img {
+  height: 628px;
+  object-fit: cover;
+}
+
+
+/*skolica*/
+
+.tisina {
+  border-left: 1px solid #ff3b30;
+  padding-left: 20px;
+}
+
+.skolica {
+  margin-top: 0;
+  padding-top: 12px;
+  transform: perspective(1100px) rotateX(38deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to right, #000 70%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(to right, #000 70%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* jedan stupac skolice */
+.skolica .stup {
+  float: left;
+  width: 100px;
+  margin-left: 5px;
+}
+
+.skolica .prvi {
+  margin-left: 0;
+}
+
+/* polje */
+.skolica li li {
+  height: 120px;
+  margin-bottom: 6px;
+  border: 2px solid rgba(201, 162, 157, 0.35);
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+
+.skolica .jedno li {
+  margin-top: 63px;
+}
+
+.skolica li li:hover {
+  transform: translateY(-4px);
+  border-color: #ff3b30;
+}
+
+/* spotify polje */
+.skolica a {
+  display: block;
+  height: 100%;
+  padding: 12px 6px;
+  text-decoration: none;
+}
+
+.skolica .broj {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  line-height: 40px;
+  color: #ff3b30;
+}
+
+.skolica .pjesma {
+  display: block;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.skolica .trajanje {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: #8a6f6b;
+}
+
+/* 13. polje */
+.skolica .start {
+  border-color: #ff3b30;
+}
+
+
+/* ff */
+
+.kartice li {
+  float: left;
+  width: 300px;
+  min-height: 150px;
+  margin: 0 10px 40px;
+  padding-top: 16px;
+  border-top: 1px solid #3a1d1a;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+/* hover: kartice se malo razbacaju */
+.kartice .lijevo:hover {
+  transform: rotate(-2deg);
+}
+
+.kartice .desno:hover {
+  transform: rotate(2deg);
+}
+
+.kartice li:hover {
+  border-color: #ff3b30;
+}
+
+/* text*/
+
+summary {
+  font-size: 26px;
+  line-height: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #3a1d1a;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+
+summary:hover {
+  color: #ff3b30;
+}
+
+summary::before {
+  content: "+ ";
+  color: #ff3b30;
+}
+
+details[open] summary::before {
+  content: "− ";
+}
+
+details p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.opis-pjesme {
+  margin-top: 12px;
+  color: #8a6f6b;
+}
+
+
+/* podnaslov ispod "Turneja i uspjeh" */
+.podnaslov {
+  margin-top: -32px;              /* bliže naslovu (h2 ima 40px razmaka ispod) */
+  margin-bottom: 32px;
+  font-style: italic;
+  font-size: 32px;
+  line-height: 40px;
+  color: #ff3b30;
+}
+
+
+/* turneja: vremenska crta, 6 stupaca po 140px (kao 2 stupca mreze) */
+.vremenska-crta li {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* lenta vremena: jedna neprekinuta crta preko svih godina, sa strelicom na kraju */
+.vremenska-crta {
+  position: relative;
+  padding-top: 32px;
+}
+
+.vremenska-crta::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, #ff3b30, #3a1d1a);
+}
+
+.vremenska-crta::after {            /* strelica na kraju crte */
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: -2px;
+  border-left: 10px solid #3a1d1a;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.vremenska-crta .godina {
+  position: relative;
+  float: left;
+  width: 140px;
+  margin-right: 20px;
+}
+
+/* točka na crti iznad svake godine */
+.vremenska-crta .godina::before {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #c9a29d;
+  border-radius: 50%;
+  background: #0a0000;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.vremenska-crta .zadnja {
+  margin-right: 0;
+}
+
+.vremenska-crta .broj {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: 44px;
+  line-height: 48px;
+  color: #c9a29d;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.opis-turneje {
+  display: block;
+  margin-bottom: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.bendovi li {
+  padding: 4px 0;
+  border-bottom: 1px solid #2a1414;
+}
+
+
+.vremenska-crta .godina:hover::before {
+  border-color: #ff3b30;
+  background: #ff3b30;
+  box-shadow: 0 0 12px rgba(255, 59, 48, 0.8);
+}
+
+.vremenska-crta .godina:hover .broj {
+  color: #ff3b30;
+  text-shadow: 0 0 20px rgba(255, 59, 48, 0.6);
+}
+
+
+.ljestvice {
+  margin-top: 48px;
+}
+
+.ljestvice li {
+  float: left;
+  width: 220px;
+  margin: 0 10px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.ljestvice .broj {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: 72px;
+  line-height: 80px;
+  color: #ff3b30;
+}
+
+
+footer {
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid #2a1414;
+  font-size: 13px;
+  color: #8a6f6b;
+}
+
+
+.na-vrh {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ff3b30;
+  border-radius: 50%;
+  background: #0a0000;
+  color: #ff3b30;
+  font-size: 22px;
+  line-height: 46px;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.na-vrh:hover {
+  background: #ff3b30;
+  color: #ffffff;
+}
+
+footer p + p {
+  text-align: right;
+}
+
+footer .napomena {
+  font-size: 11px;
+  line-height: 16px;
+  text-align: left;
+  opacity: 0.8;
+}
+
+.okvir {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 960px;
+  height: 100vh;
+  margin: 0 calc((100% - 960px) / 2);
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 20px;
+  pointer-events: none;
+}
+
+.col {
+  background: #ff3b30;
+  opacity: 0.15;
+}
+
+
+/* ---------- TV šum / glitch na ekranu (samo CSS) ---------- */
+
+.ekran {
+  overflow: hidden;                  /* šum ne izlazi van zaobljenog ekrana */
+  animation: treperenje 4s infinite;
+}
+
+/* šum (static): SVG šum ugrađen u CSS, pomiče se u skokovima pa "šušti" */
+.ekran::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  pointer-events: none;              /* da se može kliknuti kroz šum */
+  animation: sum 0.4s steps(4) infinite;
+}
+
+/* linije ekrana (scanlines) + svijetla traka koja putuje odozgo prema dolje */
+.ekran::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(transparent 0%, rgba(255, 255, 255, 0.06) 50%, transparent 100%) 0 -100px / 100% 100px no-repeat,
+    repeating-linear-gradient(rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 4px);
+  pointer-events: none;
+  animation: traka 6s linear infinite;
+}
+
+/* RGB pomak na naslovu: crveni i plavi "duh" slova povremeno poskoče */
+.ekran h1 {
+  animation: rgb 3s infinite;
+}
+
+@keyframes sum {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-5%, 3%); }
+  50%  { transform: translate(4%, -6%); }
+  75%  { transform: translate(-3%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes traka {
+  from { background-position: 0 -100px, 0 0; }
+  to   { background-position: 0 calc(100% + 100px), 0 0; }
+}
+
+@keyframes treperenje {
+  0%, 100% { opacity: 1; }
+  47%      { opacity: 1; }
+  48%      { opacity: 0.85; }
+  49%      { opacity: 1; }
+  92%      { opacity: 1; }
+  93%      { opacity: 0.7; }
+  94%      { opacity: 1; }
+}
+
+@keyframes rgb {
+  0%, 88%, 100% {
+    text-shadow: 0 0 24px rgba(255, 59, 48, 0.35);
+    transform: none;
+  }
+  90% {
+    text-shadow: -4px 0 rgba(0, 255, 255, 0.7), 4px 0 rgba(255, 0, 80, 0.7);
+    transform: translateX(3px) skewX(-6deg);
+  }
+  92% {
+    text-shadow: 5px 0 rgba(0, 255, 255, 0.7), -5px 0 rgba(255, 0, 80, 0.7);
+    transform: translateX(-4px);
+  }
+  94% {
+    text-shadow: -2px 0 rgba(0, 255, 255, 0.7), 2px 0 rgba(255, 0, 80, 0.7);
+    transform: none;
+  }
+}
+
+/* tko ima uključeno "smanji pokrete" u sustavu, ne vidi treperenje */
+@media (prefers-reduced-motion: reduce) {
+  .ekran, .ekran::before, .ekran::after, .ekran h1 {
+    animation: none;
+  }
+}
+
+
+
+/* uski ekran: sve jedno ispod drugoga */
+@media screen and (max-width: 980px) {
+
+  header, main, footer {
+    width: auto;
+    margin: 0 20px;
+  }
+
+  /* sve ide jedno ispod drugog */
+  header > *, section > *, footer > *,
+  .st-3, .st-4, .st-5, .st-6, .st-8,
+  nav, .kartice, .ljestvice, .kartice li, .ekran h1 {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  nav a, nav a:first-child {
+    width: auto;
+    margin: 0 16px 0 0;
+  }
+
+  h1 {
+    font-size: 72px;
+    line-height: 64px;
+  }
+
+  h2 {
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  blockquote {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  /* skolica uspravna */
+  .skolica {
+    width: 300px;
+    margin: 0 auto;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .skolica .stup {
+    float: none;
+    width: 300px;
+    margin: 0;
+  }
+
+  .skolica li li {
+    float: left;
+    width: 142px;
+    height: 140px;
+    margin: 0 4px 8px;
+  }
+
+  .skolica .jedno li {
+    margin: 0 0 8px 79px;
+  }
+
+  .ime, .pojam {
+    width: 40%;
+  }
+
+  .uloga, .podatak {
+    width: 60%;
+  }
+
+  .slika-bend img, .siroka img {
+    height: 360px;
+  }
+
+  footer p + p {
+    text-align: left;
+  }
+
+  .spotify {
+    display: block;
+  }
+
+  .okvir {
+    display: none;
+  }
+}
+
+
+/* ---------- ISPIS (@media print) ---------- */
+/* Ova pravila vrijede samo kad se stranica printa ili sprema kao PDF (Cmd + P).
+   Na ekranu se ništa ne mijenja. */
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  /* mreža od 960 px ne stane na A4, pa sve smanjimo na 70 % (960 × 0,7 = 672 px) */
+  body {
+    zoom: 0.7;
+    background: #ffffff;           /* bijeli papir, ne trošimo crnu tintu */
+    color: #000000;
+  }
+
+  /* izbornik, prozirna mreža i animacije na papiru nemaju smisla */
+  nav, .okvir, .na-vrh, .prijelaz video {
+    display: none;
+  }
+
+  .ekran, .ekran::before, .ekran::after, .ekran h1 {
+    animation: none;
+  }
+
+  .ekran::before, .ekran::after {  /* bez šuma i linija ekrana */
+    display: none;
+  }
+
+  /* boje: crveno ostaje kao naglasak, sve ostalo crno */
+  h2, h3, summary, .album, .istaknuto, .ime, .pojam, .uvod, .cilj,
+  .skolica .pjesma, .ljestvice li, h1 span, .opis-turneje, .vremenska-crta .broj {
+    color: #000000;
+  }
+
+  figcaption, .skolica .trajanje, footer {
+    color: #444444;
+  }
+
+  /* slike u boji (na ekranu su crno-bijele dok ne prijeđeš mišem) */
+  figure img {
+    filter: none;
+  }
+
+  h1 {
+    text-shadow: none;
+  }
+
+  .ekran, .kartice li, .skolica li li, summary, footer, nav,
+  .clanovi, .podaci ul, .clanovi li, .podaci li, .vremenska-crta .godina::before, .bendovi li {
+    border-color: #999999;
+  }
+
+  .ekran {
+    background: none;
+    box-shadow: none;
+  }
+
+  /* školica ravno, bez 3D nagiba i blijeđenja */
+  .skolica {
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .spotify {
+    border-color: #000000;
+    color: #000000;
+  }
+
+  /* svako poglavlje (CH) kreće na novoj stranici */
+  section {
+    break-before: page;
+  }
+
+  /* kartica, slika, školica ili vremenska crta ne smiju se prelomiti na pola */
+  figure, .kartice li, .skolica, .podaci, .vremenska-crta, .ljestvice, blockquote {
+    break-inside: avoid;
+  }
+
+  h2, h3, .oznaka, summary {
+    break-after: avoid;            /* naslov ne ostaje sam na dnu stranice */
+  }
+
+  /* tekstovi pjesama: na papiru se ne može kliknuti, pa ih otvorimo
+     (radi u novijem Chromeu; u ostalim preglednicima otvori ih prije ispisa) */
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  /* iza poveznice ispiši adresu, jer se na papiru ne može kliknuti */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 11px;
+    word-break: break-all;
+  }
+
+  /* ...osim u školici, jer adrese ne stanu u polja */
+  .skolica a[href^="http"]::after {
+    content: none;
+  }
+}
